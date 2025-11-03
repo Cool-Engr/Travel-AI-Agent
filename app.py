@@ -109,20 +109,20 @@ def process_query(user_input):
         st.error('Please enter a travel query.')
 
 
-def render_email_form():
-    send_email_option = st.radio('Do you want to send this information via email?', ('No', 'Yes'))
-    if send_email_option == 'Yes':
-        with st.form(key='email_form'):
-            sender_email = st.text_input('Sender Email')
-            receiver_email = st.text_input('Receiver Email')
-            subject = st.text_input('Email Subject', 'Travel Information')
-            submit_button = st.form_submit_button(label='Send Email')
+# def render_email_form():
+#     send_email_option = st.radio('Do you want to send this information via email?', ('No', 'Yes'))
+#     if send_email_option == 'Yes':
+#         with st.form(key='email_form'):
+#             sender_email = st.text_input('Sender Email')
+#             receiver_email = st.text_input('Receiver Email')
+#             subject = st.text_input('Email Subject', 'Travel Information')
+#             submit_button = st.form_submit_button(label='Send Email')
 
-        if submit_button:
-            if sender_email and receiver_email and subject:
-                send_email(sender_email, receiver_email, subject, st.session_state.thread_id)
-            else:
-                st.error('Please fill out all email fields.')
+#         if submit_button:
+#             if sender_email and receiver_email and subject:
+#                 send_email(sender_email, receiver_email, subject, st.session_state.thread_id)
+#             else:
+#                 st.error('Please fill out all email fields.')
 
 
 def main():
